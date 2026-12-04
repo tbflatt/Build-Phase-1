@@ -1,0 +1,1619 @@
+
+/* ======================================================
+   SBSB LAW INTRANET
+   COMPLETE APPEARANCE SYSTEM
+   Light | Dark | Midnight
+   ====================================================== */
+
+
+/* ======================================================
+   DARK MODE COLORS
+   ====================================================== */
+
+html[data-intranet-theme="dark"] {
+    color-scheme: dark;
+
+    --sbsb-background: #181a1e;
+    --sbsb-header: #202329;
+    --sbsb-surface: #24272d;
+    --sbsb-input: #30343b;
+    --sbsb-hover: #343942;
+    --sbsb-border: #41464f;
+    --sbsb-text: #f1f3f5;
+    --sbsb-muted: #b9c0ca;
+    --sbsb-link: #77c5ff;
+    --sbsb-link-hover: #b3dfff;
+    --sbsb-link-rgb: 119, 197, 255;
+    --sbsb-accent: #0077b3;
+    --sbsb-success: #246a46;
+    --sbsb-footer: #131519;
+    --sbsb-shadow: rgba(0, 0, 0, 0.30);
+}
+
+
+/* ======================================================
+   MIDNIGHT MODE COLORS
+   ====================================================== */
+
+html[data-intranet-theme="midnight"] {
+    color-scheme: dark;
+
+    --sbsb-background: #080e1b;
+    --sbsb-header: #101a2d;
+    --sbsb-surface: #111c30;
+    --sbsb-input: #1a2942;
+    --sbsb-hover: #223451;
+    --sbsb-border: #344968;
+    --sbsb-text: #e8efff;
+    --sbsb-muted: #a5b5d1;
+    --sbsb-link: #8ebaff;
+    --sbsb-link-hover: #c2d9ff;
+    --sbsb-link-rgb: 142, 186, 255;
+    --sbsb-accent: #2563eb;
+    --sbsb-success: #17634f;
+    --sbsb-footer: #050a14;
+    --sbsb-shadow: rgba(0, 0, 0, 0.40);
+}
+
+
+/* ======================================================
+   PORTO AND BOOTSTRAP COLOR OVERRIDES
+   ====================================================== */
+
+html.dark[data-intranet-theme] {
+    --bs-body-bg: var(--sbsb-background);
+    --bs-body-color: var(--sbsb-text);
+    --bs-emphasis-color: var(--sbsb-text);
+    --bs-secondary-color: var(--sbsb-muted);
+    --bs-secondary-bg: var(--sbsb-input);
+    --bs-tertiary-bg: var(--sbsb-surface);
+    --bs-border-color: var(--sbsb-border);
+    --bs-border-color-translucent: var(--sbsb-border);
+    --bs-link-color: var(--sbsb-link);
+    --bs-link-color-rgb: var(--sbsb-link-rgb);
+    --bs-link-hover-color: var(--sbsb-link-hover);
+
+    --default: var(--sbsb-muted);
+    --dark: var(--sbsb-background);
+    --dark-100: var(--sbsb-footer);
+    --dark-200: var(--sbsb-footer);
+    --dark--100: var(--sbsb-surface);
+    --dark--200: var(--sbsb-input);
+    --dark--300: var(--sbsb-hover);
+    --grey-900: var(--sbsb-muted);
+}
+
+
+/* ======================================================
+   MAIN PAGE BACKGROUND
+   ====================================================== */
+
+html.dark[data-intranet-theme],
+html.dark[data-intranet-theme] body,
+html.dark[data-intranet-theme] .body,
+html.dark[data-intranet-theme] .main {
+    background-color: var(--sbsb-background) !important;
+    color: var(--sbsb-text) !important;
+}
+
+
+/* ======================================================
+   TEXT AND HEADINGS
+   ====================================================== */
+
+html.dark[data-intranet-theme] h1,
+html.dark[data-intranet-theme] h2,
+html.dark[data-intranet-theme] h3,
+html.dark[data-intranet-theme] h4,
+html.dark[data-intranet-theme] h5,
+html.dark[data-intranet-theme] h6,
+html.dark[data-intranet-theme] label {
+    color: var(--sbsb-text) !important;
+}
+
+html.dark[data-intranet-theme] p {
+    color: var(--sbsb-text);
+}
+
+html.dark[data-intranet-theme] .text-muted,
+html.dark[data-intranet-theme] .muted-note,
+html.dark[data-intranet-theme] .text-secondary,
+html.dark[data-intranet-theme] .text-body-secondary {
+    color: var(--sbsb-muted) !important;
+}
+
+html.dark[data-intranet-theme] .text-dark,
+html.dark[data-intranet-theme] .text-color-dark {
+    color: var(--sbsb-text) !important;
+}
+
+
+/* ======================================================
+   LINKS
+   ====================================================== */
+
+html.dark[data-intranet-theme] a:not(.btn):not(.badge) {
+    color: var(--sbsb-link);
+}
+
+html.dark[data-intranet-theme] a:not(.btn):not(.badge):hover {
+    color: var(--sbsb-link-hover);
+}
+
+
+/* ======================================================
+   HEADER AND NAVIGATION
+   ====================================================== */
+
+html.dark[data-intranet-theme] #header .header-body,
+html.dark[data-intranet-theme].sticky-header-active #header .header-body,
+html.dark[data-intranet-theme] #header .header-top,
+html.dark[data-intranet-theme] #header .header-nav-bar {
+    background: var(--sbsb-header) !important;
+    border-color: var(--sbsb-border) !important;
+}
+
+html.dark[data-intranet-theme] #header .header-nav-main nav > ul > li > a {
+    color: var(--sbsb-text) !important;
+}
+
+html.dark[data-intranet-theme] #header .header-nav-main nav > ul > li > a:hover,
+html.dark[data-intranet-theme] #header .header-nav-main nav > ul > li > a:focus,
+html.dark[data-intranet-theme] #header .header-nav-main nav > ul > li > a.active,
+html.dark[data-intranet-theme] #header .header-nav-main nav > ul > li:hover > a {
+    color: var(--sbsb-link) !important;
+}
+
+
+/* Navigation dropdown menus */
+
+html.dark[data-intranet-theme] #header .dropdown-menu {
+    background: var(--sbsb-surface) !important;
+    border-color: var(--sbsb-border) !important;
+    box-shadow: 0 6px 16px var(--sbsb-shadow);
+}
+
+html.dark[data-intranet-theme] #header .dropdown-menu a,
+html.dark[data-intranet-theme] #header .dropdown-menu .dropdown-item {
+    color: var(--sbsb-text) !important;
+    border-color: var(--sbsb-border) !important;
+}
+
+html.dark[data-intranet-theme] #header .dropdown-menu a:hover,
+html.dark[data-intranet-theme] #header .dropdown-menu a:focus,
+html.dark[data-intranet-theme] #header .dropdown-menu .dropdown-item:hover {
+    background-color: var(--sbsb-hover) !important;
+    color: var(--sbsb-link) !important;
+}
+
+html.dark[data-intranet-theme] #header .header-btn-collapse-nav {
+    background-color: var(--sbsb-accent) !important;
+    color: #ffffff !important;
+}
+
+
+/* Mobile navigation */
+
+@media (max-width: 991px) {
+
+    html.dark[data-intranet-theme] #header .header-nav-main,
+    html.dark[data-intranet-theme] #header .header-nav-main nav {
+        background-color: var(--sbsb-header) !important;
+    }
+
+    html.dark[data-intranet-theme] #header .header-nav-main nav > ul li {
+        border-color: var(--sbsb-border) !important;
+    }
+
+}
+
+
+/* ======================================================
+   COMPANY LOGO
+   ====================================================== */
+
+html.dark[data-intranet-theme] #header .header-logo img {
+    background-color: #ffffff;
+    border-radius: 4px;
+}
+
+
+/* ======================================================
+   CARDS AND CONTENT PANELS
+   ====================================================== */
+
+html.dark[data-intranet-theme] .card,
+html.dark[data-intranet-theme] .card-body,
+html.dark[data-intranet-theme] .card-header,
+html.dark[data-intranet-theme] .card-footer,
+html.dark[data-intranet-theme] .modal-content,
+html.dark[data-intranet-theme] .accordion-item,
+html.dark[data-intranet-theme] .list-group-item {
+    background-color: var(--sbsb-surface) !important;
+    color: var(--sbsb-text) !important;
+    border-color: var(--sbsb-border) !important;
+}
+
+html.dark[data-intranet-theme] .card {
+    box-shadow: 0 3px 12px var(--sbsb-shadow);
+}
+
+html.dark[data-intranet-theme] section.section,
+html.dark[data-intranet-theme] .bg-white,
+html.dark[data-intranet-theme] .bg-light {
+    background-color: var(--sbsb-surface) !important;
+    color: var(--sbsb-text) !important;
+}
+
+
+/* ======================================================
+   SEARCH BOXES AND FORM FIELDS
+   ====================================================== */
+
+html.dark[data-intranet-theme] .form-control,
+html.dark[data-intranet-theme] .form-select,
+html.dark[data-intranet-theme] .input-group-text {
+    background-color: var(--sbsb-input) !important;
+    color: var(--sbsb-text) !important;
+    border-color: var(--sbsb-border) !important;
+}
+
+html.dark[data-intranet-theme] .form-control::placeholder {
+    color: var(--sbsb-muted) !important;
+    opacity: 1;
+}
+
+html.dark[data-intranet-theme] .form-control:focus,
+html.dark[data-intranet-theme] .form-select:focus {
+    border-color: var(--sbsb-link) !important;
+    box-shadow: 0 0 0 3px rgba(100, 160, 255, 0.15);
+}
+
+html.dark[data-intranet-theme] select option {
+    background-color: var(--sbsb-input);
+    color: var(--sbsb-text);
+}
+
+html.dark[data-intranet-theme] .wdw-search .fa-search {
+    color: var(--sbsb-muted);
+    opacity: 1;
+}
+
+
+/* ======================================================
+   TABLES
+   ====================================================== */
+
+html.dark[data-intranet-theme] .table {
+    --bs-table-color: var(--sbsb-text);
+    --bs-table-bg: var(--sbsb-surface);
+    --bs-table-border-color: var(--sbsb-border);
+    --bs-table-striped-color: var(--sbsb-text);
+    --bs-table-striped-bg: var(--sbsb-input);
+    --bs-table-hover-color: var(--sbsb-text);
+    --bs-table-hover-bg: var(--sbsb-hover);
+    --bs-table-active-color: var(--sbsb-text);
+    --bs-table-active-bg: var(--sbsb-hover);
+
+    color: var(--sbsb-text) !important;
+    border-color: var(--sbsb-border) !important;
+}
+
+html.dark[data-intranet-theme] .table > :not(caption) > * > * {
+    color: var(--sbsb-text) !important;
+    background-color: var(--sbsb-surface) !important;
+    border-color: var(--sbsb-border) !important;
+    box-shadow: none;
+}
+
+html.dark[data-intranet-theme] .table thead,
+html.dark[data-intranet-theme] .table thead th,
+html.dark[data-intranet-theme] .table thead.bg-light {
+    background-color: var(--sbsb-input) !important;
+    color: var(--sbsb-text) !important;
+    border-color: var(--sbsb-border) !important;
+}
+
+html.dark[data-intranet-theme] .table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: var(--sbsb-input) !important;
+}
+
+html.dark[data-intranet-theme] .table-hover > tbody > tr:hover > * {
+    background-color: var(--sbsb-hover) !important;
+}
+
+
+/* ======================================================
+   WHO TO CALL CONTACT LINKS
+   ====================================================== */
+
+html.dark[data-intranet-theme] .wdw-contact {
+    color: var(--sbsb-link) !important;
+    text-decoration-color: var(--sbsb-link);
+}
+
+html.dark[data-intranet-theme] .wdw-contact:hover {
+    color: var(--sbsb-link-hover) !important;
+}
+
+
+/* ======================================================
+   OFFICE BADGES
+   ====================================================== */
+
+html.dark[data-intranet-theme] .badge.bg-primary {
+    background-color: var(--sbsb-accent) !important;
+    color: #ffffff !important;
+}
+
+html.dark[data-intranet-theme] .badge.bg-success {
+    background-color: var(--sbsb-success) !important;
+    color: #ffffff !important;
+}
+
+
+/* ======================================================
+   BUTTONS
+   ====================================================== */
+
+html.dark[data-intranet-theme] .btn-light,
+html.dark[data-intranet-theme] .btn-default,
+html.dark[data-intranet-theme] .btn-outline-secondary {
+    background-color: var(--sbsb-input) !important;
+    color: var(--sbsb-text) !important;
+    border-color: var(--sbsb-border) !important;
+}
+
+html.dark[data-intranet-theme] .btn-light:hover,
+html.dark[data-intranet-theme] .btn-default:hover,
+html.dark[data-intranet-theme] .btn-outline-secondary:hover {
+    background-color: var(--sbsb-hover) !important;
+}
+
+html.dark[data-intranet-theme] .btn-primary {
+    background-color: var(--sbsb-accent) !important;
+    border-color: var(--sbsb-accent) !important;
+    color: #ffffff !important;
+}
+
+html.dark[data-intranet-theme] .btn-primary:hover {
+    filter: brightness(1.12);
+}
+
+
+/* ======================================================
+   CONTACT INFORMATION POPOVERS
+   ====================================================== */
+
+html.dark[data-intranet-theme] .popover {
+    --bs-popover-bg: var(--sbsb-surface);
+    --bs-popover-border-color: var(--sbsb-border);
+    --bs-popover-header-bg: var(--sbsb-input);
+    --bs-popover-header-color: var(--sbsb-text);
+    --bs-popover-body-color: var(--sbsb-text);
+
+    background-color: var(--sbsb-surface) !important;
+    border-color: var(--sbsb-border) !important;
+    color: var(--sbsb-text) !important;
+    box-shadow: 0 5px 20px var(--sbsb-shadow);
+}
+
+html.dark[data-intranet-theme] .popover-header {
+    background-color: var(--sbsb-input) !important;
+    color: var(--sbsb-text) !important;
+    border-color: var(--sbsb-border) !important;
+}
+
+html.dark[data-intranet-theme] .popover-body {
+    background-color: var(--sbsb-surface) !important;
+    color: var(--sbsb-text) !important;
+}
+
+html.dark[data-intranet-theme] .popover-body a {
+    color: var(--sbsb-link) !important;
+}
+
+
+/* ======================================================
+   ALERTS
+   ====================================================== */
+
+html.dark[data-intranet-theme] .alert-light {
+    background-color: var(--sbsb-input) !important;
+    color: var(--sbsb-text) !important;
+    border-color: var(--sbsb-border) !important;
+}
+
+html.dark[data-intranet-theme] .alert-danger {
+    background-color: #391d24 !important;
+    color: #ffc5cb !important;
+    border-color: #79404b !important;
+}
+
+
+/* ======================================================
+   DIVIDERS AND BORDERS
+   ====================================================== */
+
+html.dark[data-intranet-theme] hr {
+    background: var(--sbsb-border) !important;
+    border-color: var(--sbsb-border) !important;
+    opacity: 1;
+}
+
+html.dark[data-intranet-theme] .border,
+html.dark[data-intranet-theme] .border-top,
+html.dark[data-intranet-theme] .border-bottom {
+    border-color: var(--sbsb-border) !important;
+}
+
+
+/* ======================================================
+   FOOTER
+   ====================================================== */
+
+html.dark[data-intranet-theme] #footer,
+html.dark[data-intranet-theme] .footer-copyright {
+    background-color: var(--sbsb-footer) !important;
+    border-color: var(--sbsb-border) !important;
+    color: var(--sbsb-muted) !important;
+}
+
+html.dark[data-intranet-theme] .footer-copyright p {
+    color: var(--sbsb-muted) !important;
+}
+
+
+/* ======================================================
+   PAGE LOADING OVERLAY
+   ====================================================== */
+
+html.dark[data-intranet-theme] .page-transition,
+html.dark[data-intranet-theme] .page-transition-loader,
+html.dark[data-intranet-theme] .loading-overlay {
+    background-color: var(--sbsb-background) !important;
+}
+
+
+/* ======================================================
+   SCROLLBARS
+   ====================================================== */
+
+html.dark[data-intranet-theme] {
+    scrollbar-color: var(--sbsb-border) var(--sbsb-background);
+}
+
+html.dark[data-intranet-theme] ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+html.dark[data-intranet-theme] ::-webkit-scrollbar-track {
+    background: var(--sbsb-background);
+}
+
+html.dark[data-intranet-theme] ::-webkit-scrollbar-thumb {
+    background: var(--sbsb-border);
+    border-radius: 6px;
+}
+
+html.dark[data-intranet-theme] ::-webkit-scrollbar-thumb:hover {
+    background: var(--sbsb-muted);
+}
+
+
+/* ======================================================
+   SETTINGS GEAR - LIGHT MODE DEFAULT COLORS
+   ====================================================== */
+
+#header .sbsb-settings {
+
+    --settings-bg: #ffffff;
+    --settings-text: #333333;
+    --settings-muted: #777777;
+    --settings-border: #dddddd;
+    --settings-hover: #f0f2f5;
+    --settings-selected: #eaf5fc;
+    --settings-accent: #0077b3;
+    --settings-shadow: rgba(0, 0, 0, 0.15);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    order: 3;
+
+    margin-left: 12px;
+    z-index: 1100;
+}
+
+
+/* ======================================================
+   SETTINGS GEAR - DARK AND MIDNIGHT COLORS
+   ====================================================== */
+
+html.dark[data-intranet-theme] #header .sbsb-settings {
+    --settings-bg: var(--sbsb-surface);
+    --settings-text: var(--sbsb-text);
+    --settings-muted: var(--sbsb-muted);
+    --settings-border: var(--sbsb-border);
+    --settings-hover: var(--sbsb-hover);
+    --settings-selected: var(--sbsb-input);
+    --settings-accent: var(--sbsb-link);
+    --settings-shadow: var(--sbsb-shadow);
+}
+
+
+/* ======================================================
+   SETTINGS GEAR BUTTON
+   ====================================================== */
+
+#header .sbsb-settings-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+    padding: 0;
+
+    background-color: transparent;
+    color: var(--settings-muted);
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+#header .sbsb-settings-button:hover,
+#header .sbsb-settings-button[aria-expanded="true"] {
+    background-color: var(--settings-hover);
+    color: var(--settings-accent);
+    border-color: var(--settings-border);
+}
+
+.sbsb-settings-button i {
+    transition: transform 0.3s ease;
+}
+
+.sbsb-settings-button:hover i {
+    transform: rotate(45deg);
+}
+
+.sbsb-settings-button[aria-expanded="true"] i {
+    transform: rotate(90deg);
+}
+
+
+/* ======================================================
+   SETTINGS POPUP MENU
+   ====================================================== */
+
+#header .sbsb-settings-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+
+    width: 265px;
+    max-width: calc(100vw - 24px);
+    padding: 12px;
+
+    background-color: var(--settings-bg);
+    color: var(--settings-text);
+
+    border: 1px solid var(--settings-border);
+    border-radius: 12px;
+
+    box-shadow: 0 8px 30px var(--settings-shadow);
+
+    z-index: 1200;
+}
+
+#header .sbsb-settings-menu[hidden] {
+    display: none !important;
+}
+
+.sbsb-settings-heading {
+    padding: 4px 8px 0;
+    color: var(--settings-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sbsb-settings-description {
+    padding: 2px 8px 4px;
+    color: var(--settings-muted);
+    font-size: 11px;
+}
+
+.sbsb-settings-divider {
+    height: 1px;
+    margin: 8px 0;
+    background-color: var(--settings-border);
+}
+
+
+/* ======================================================
+   APPEARANCE OPTION BUTTONS
+   ====================================================== */
+
+#header .sbsb-theme-option {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+    padding: 10px 12px;
+    margin: 3px 0;
+
+    background-color: transparent;
+    color: var(--settings-text);
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+    line-height: 1.5;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+#header .sbsb-theme-option:hover,
+#header .sbsb-theme-option:focus-visible {
+    background-color: var(--settings-hover);
+    color: var(--settings-accent);
+}
+
+#header .sbsb-theme-option.is-selected {
+    background-color: var(--settings-selected);
+    color: var(--settings-accent);
+    border-color: var(--settings-accent);
+}
+
+
+/* ======================================================
+   APPEARANCE OPTION ICONS
+   ====================================================== */
+
+.sbsb-option-icon {
+    width: 22px;
+    flex-shrink: 0;
+    font-size: 17px;
+    text-align: center;
+}
+
+.sbsb-theme-option[data-sbsb-theme-option="light"] .sbsb-option-icon {
+    color: #c88a13;
+}
+
+.sbsb-theme-option[data-sbsb-theme-option="dark"] .sbsb-option-icon {
+    color: #8792a5;
+}
+
+.sbsb-theme-option[data-sbsb-theme-option="midnight"] .sbsb-option-icon {
+    color: #6289dd;
+}
+
+
+/* ======================================================
+   APPEARANCE OPTION TEXT
+   ====================================================== */
+
+.sbsb-option-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    font-weight: 500;
+}
+
+.sbsb-option-text small {
+    display: block;
+    margin-top: 2px;
+    color: var(--settings-muted);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+
+/* Selected theme checkmark */
+
+.sbsb-theme-check {
+    visibility: hidden;
+    color: var(--settings-accent);
+    font-size: 13px;
+}
+
+.sbsb-theme-option.is-selected .sbsb-theme-check {
+    visibility: visible;
+}
+
+
+/* ======================================================
+   SAVED PREFERENCE MESSAGE
+   ====================================================== */
+
+.sbsb-settings-footer {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 5px 8px;
+
+    color: var(--settings-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.sbsb-settings-footer i {
+    color: #339966;
+}
+
+html.dark[data-intranet-theme] .sbsb-settings-footer i {
+    color: #75d6a0;
+}
+
+.sbsb-settings-footer.save-failed i {
+    color: #dc3545;
+}
+
+html.dark[data-intranet-theme] .sbsb-settings-footer.save-failed i {
+    color: #ff9b9b;
+}
+
+
+/* ======================================================
+   KEYBOARD ACCESSIBILITY
+   ====================================================== */
+
+#header .sbsb-settings-button:focus-visible,
+#header .sbsb-theme-option:focus-visible {
+    outline: 2px solid var(--settings-accent);
+    outline-offset: 3px;
+}
+
+html.dark[data-intranet-theme] a:focus-visible,
+html.dark[data-intranet-theme] button:focus-visible,
+html.dark[data-intranet-theme] select:focus-visible {
+    outline: 2px solid var(--sbsb-link) !important;
+    outline-offset: 3px;
+}
+
+
+/* ======================================================
+   MOBILE SETTINGS GEAR
+   ====================================================== */
+
+@media (max-width: 991px) {
+
+    #header .sbsb-settings {
+        margin-left: 8px;
+    }
+
+    #header .sbsb-settings-button {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+
+    #header .sbsb-settings-menu {
+        width: 245px;
+    }
+
+}
+
+
+/* ======================================================
+   REDUCED MOTION ACCESSIBILITY
+   ====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sbsb-settings-button,
+    .sbsb-settings-button i,
+    .sbsb-theme-option {
+        transition: none !important;
+    }
+
+}
+
+
+/* ======================================================
+   END SBSB LAW INTRANET APPEARANCE SYSTEM
+   ====================================================== */
+
+
+
+/* ======================================================
+   SBSB INTRANET APPEARANCE UPDATE V2
+
+   Corrects:
+   - Dark and Midnight color differences
+   - Unreadable search instructions
+   - Unreadable disclaimer text
+   - Unreadable result count
+   - Unreadable last updated text
+   - Porto color conflicts
+   ====================================================== */
+
+
+/* ======================================================
+   UPDATED DARK MODE - CHARCOAL GRAY
+   ====================================================== */
+
+html[data-intranet-theme="dark"] {
+
+    --sbsb-background: #202124;
+    --sbsb-header: #292b30;
+    --sbsb-surface: #2d2e32;
+    --sbsb-input: #383a40;
+    --sbsb-hover: #41434a;
+    --sbsb-border: #484b52;
+
+    --sbsb-text: #ffffff;
+    --sbsb-muted: #e0e0e0;
+
+    --sbsb-link: #77c5ff;
+    --sbsb-link-hover: #b3dfff;
+    --sbsb-link-rgb: 119, 197, 255;
+
+    --sbsb-accent: #0077b3;
+    --sbsb-success: #246a46;
+    --sbsb-footer: #17181b;
+
+    --sbsb-shadow: rgba(0, 0, 0, 0.35);
+
+}
+
+
+/* ======================================================
+   UPDATED MIDNIGHT MODE - DEEP NAVY BLUE
+   ====================================================== */
+
+html[data-intranet-theme="midnight"] {
+
+    --sbsb-background: #060b16;
+    --sbsb-header: #0c1628;
+    --sbsb-surface: #101d33;
+    --sbsb-input: #192c48;
+    --sbsb-hover: #223a5c;
+    --sbsb-border: #304a70;
+
+    --sbsb-text: #ffffff;
+    --sbsb-muted: #dce8ff;
+
+    --sbsb-link: #8ebaff;
+    --sbsb-link-hover: #c2d9ff;
+    --sbsb-link-rgb: 142, 186, 255;
+
+    --sbsb-accent: #2563eb;
+    --sbsb-success: #17634f;
+    --sbsb-footer: #040812;
+
+    --sbsb-shadow: rgba(0, 0, 0, 0.45);
+
+}
+
+
+/* ======================================================
+   OVERRIDE PORTO COLOR VARIABLES
+   ====================================================== */
+
+html[data-intranet-theme="dark"],
+html[data-intranet-theme="midnight"] {
+
+    color-scheme: dark;
+
+    --default: var(--sbsb-text);
+
+    --dark: var(--sbsb-background);
+    --dark-100: var(--sbsb-surface);
+    --dark-200: var(--sbsb-footer);
+    --dark-300: var(--sbsb-footer);
+
+    --dark--100: var(--sbsb-surface);
+    --dark--200: var(--sbsb-input);
+    --dark--300: var(--sbsb-hover);
+
+    --bs-body-color: var(--sbsb-text);
+    --bs-body-bg: var(--sbsb-background);
+    --bs-emphasis-color: var(--sbsb-text);
+    --bs-secondary-color: var(--sbsb-muted);
+    --bs-secondary-bg: var(--sbsb-input);
+    --bs-tertiary-bg: var(--sbsb-surface);
+    --bs-border-color: var(--sbsb-border);
+
+}
+
+
+/* ======================================================
+   MAIN PAGE BACKGROUNDS
+   ====================================================== */
+
+html[data-intranet-theme="dark"] body,
+html[data-intranet-theme="midnight"] body,
+html[data-intranet-theme="dark"] .body,
+html[data-intranet-theme="midnight"] .body {
+
+    background-color: var(--sbsb-background) !important;
+    color: var(--sbsb-text) !important;
+
+}
+
+
+/* ======================================================
+   HEADER BACKGROUND
+   ====================================================== */
+
+html[data-intranet-theme="dark"] #header .header-body,
+html[data-intranet-theme="midnight"] #header .header-body {
+
+    background: var(--sbsb-header) !important;
+    border-color: var(--sbsb-border) !important;
+
+}
+
+
+/* ======================================================
+   CARD AND CONTENT BACKGROUNDS
+   ====================================================== */
+
+html[data-intranet-theme="dark"] .card,
+html[data-intranet-theme="midnight"] .card,
+html[data-intranet-theme="dark"] .card-body,
+html[data-intranet-theme="midnight"] .card-body {
+
+    background: var(--sbsb-surface) !important;
+    color: var(--sbsb-text) !important;
+    border-color: var(--sbsb-border) !important;
+
+}
+
+
+/* ======================================================
+   FIX UNREADABLE SEARCH TIPS AND DISCLAIMER
+
+   Includes bold and italic text inside the instructions.
+   ====================================================== */
+
+html[data-intranet-theme="dark"] .card-body .muted-note,
+html[data-intranet-theme="midnight"] .card-body .muted-note,
+
+html[data-intranet-theme="dark"] .card-body .muted-note *,
+html[data-intranet-theme="midnight"] .card-body .muted-note *,
+
+html[data-intranet-theme="dark"] .card-body .fst-italic,
+html[data-intranet-theme="midnight"] .card-body .fst-italic,
+
+html[data-intranet-theme="dark"] .card-body .fst-italic *,
+html[data-intranet-theme="midnight"] .card-body .fst-italic * {
+
+    color: #ffffff !important;
+    opacity: 1 !important;
+
+}
+
+
+/* ======================================================
+   FIX RESULT COUNT AND LAST UPDATED TEXT
+   ====================================================== */
+
+html[data-intranet-theme="dark"] #wdwCount,
+html[data-intranet-theme="midnight"] #wdwCount,
+
+html[data-intranet-theme="dark"] #wdwUpdated,
+html[data-intranet-theme="midnight"] #wdwUpdated,
+
+html[data-intranet-theme="dark"] .card-body .small.muted-note,
+html[data-intranet-theme="midnight"] .card-body .small.muted-note {
+
+    color: #ffffff !important;
+    opacity: 1 !important;
+
+}
+
+
+/* ======================================================
+   FIX SMALL TEXT AND MUTED TEXT
+   ====================================================== */
+
+html[data-intranet-theme="dark"] .card-body small,
+html[data-intranet-theme="midnight"] .card-body small,
+
+html[data-intranet-theme="dark"] .card-body .text-muted,
+html[data-intranet-theme="midnight"] .card-body .text-muted {
+
+    color: var(--sbsb-muted) !important;
+    opacity: 1 !important;
+
+}
+
+
+/* ======================================================
+   FIX BOLD TEXT INSIDE TABLES
+   ====================================================== */
+
+html[data-intranet-theme="dark"] #wdwTbody strong,
+html[data-intranet-theme="midnight"] #wdwTbody strong {
+
+    color: #ffffff !important;
+
+}
+
+
+/* ======================================================
+   SEARCH BOX AND OFFICE DROPDOWN
+   ====================================================== */
+
+html[data-intranet-theme="dark"] .form-control,
+html[data-intranet-theme="midnight"] .form-control,
+html[data-intranet-theme="dark"] .form-select,
+html[data-intranet-theme="midnight"] .form-select {
+
+    background-color: var(--sbsb-input) !important;
+    color: #ffffff !important;
+    border-color: var(--sbsb-border) !important;
+
+}
+
+html[data-intranet-theme="dark"] .form-control::placeholder,
+html[data-intranet-theme="midnight"] .form-control::placeholder {
+
+    color: var(--sbsb-muted) !important;
+    opacity: 1 !important;
+
+}
+
+
+/* ======================================================
+   TABLE BACKGROUND AND TEXT
+   ====================================================== */
+
+html[data-intranet-theme="dark"] .table,
+html[data-intranet-theme="midnight"] .table {
+
+    --bs-table-color: #ffffff;
+    --bs-table-bg: var(--sbsb-surface);
+    --bs-table-border-color: var(--sbsb-border);
+    --bs-table-hover-bg: var(--sbsb-hover);
+    --bs-table-hover-color: #ffffff;
+
+}
+
+html[data-intranet-theme="dark"] .table tbody td,
+html[data-intranet-theme="midnight"] .table tbody td {
+
+    background-color: var(--sbsb-surface) !important;
+    color: #ffffff !important;
+    border-color: var(--sbsb-border) !important;
+
+}
+
+html[data-intranet-theme="dark"] .table thead th,
+html[data-intranet-theme="midnight"] .table thead th {
+
+    background-color: var(--sbsb-input) !important;
+    color: #ffffff !important;
+    border-color: var(--sbsb-border) !important;
+
+}
+
+html[data-intranet-theme="dark"] .table-hover tbody tr:hover td,
+html[data-intranet-theme="midnight"] .table-hover tbody tr:hover td {
+
+    background-color: var(--sbsb-hover) !important;
+
+}
+
+
+/* ======================================================
+   FOOTER BACKGROUND
+   ====================================================== */
+
+html[data-intranet-theme="dark"] .footer-copyright,
+html[data-intranet-theme="midnight"] .footer-copyright {
+
+    background-color: var(--sbsb-footer) !important;
+    color: var(--sbsb-muted) !important;
+
+}
+
+
+/* ======================================================
+   END SBSB APPEARANCE UPDATE V2
+   ====================================================== */
+
+
+
+/* ======================================================
+   SBSB SETTINGS MENU V3
+   COMPACT APPEARANCE SLIDER AND LOGOUT
+   ====================================================== */
+
+
+/* ======================================================
+   COMPACT SETTINGS PANEL
+   ====================================================== */
+
+#header .sbsb-settings-menu {
+
+    width: 280px;
+    max-width: calc(100vw - 24px);
+
+    padding: 16px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 8px 30px var(--settings-shadow);
+
+}
+
+
+/* Settings title */
+
+#header .sbsb-settings-heading {
+
+    padding: 0;
+
+    margin-bottom: 14px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    color: var(--settings-text);
+
+}
+
+
+/* ======================================================
+   APPEARANCE GROUP
+   ====================================================== */
+
+.sbsb-appearance-group {
+
+    min-width: 0;
+
+    padding: 0;
+    margin: 0;
+
+    border: 0;
+
+}
+
+.sbsb-appearance-label {
+
+    margin-bottom: 8px;
+
+    color: var(--settings-muted);
+
+    font-size: 11px;
+    font-weight: 500;
+
+    line-height: 1.5;
+
+}
+
+
+/* ======================================================
+   THREE-POSITION APPEARANCE SLIDER
+   ====================================================== */
+
+.sbsb-theme-slider {
+
+    --slider-background: #eef0f3;
+    --slider-thumb: #ffffff;
+    --slider-shadow: rgba(0, 0, 0, 0.12);
+
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    width: 100%;
+
+    padding: 3px;
+
+    background-color: var(--slider-background);
+
+    border-radius: 9px;
+
+    isolation: isolate;
+
+}
+
+
+/* ======================================================
+   SLIDING SELECTION INDICATOR
+   ====================================================== */
+
+.sbsb-theme-slider::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+
+    width: calc((100% - 6px) / 3);
+
+    background-color: var(--slider-thumb);
+
+    border-radius: 7px;
+
+    box-shadow: 0 2px 5px var(--slider-shadow);
+
+    transform: translateX(0);
+
+    transition: transform 0.25s ease,
+                background-color 0.2s ease;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+}
+
+
+/* Light position */
+
+html[data-intranet-theme="light"]
+.sbsb-theme-slider::before {
+
+    transform: translateX(0);
+
+}
+
+
+/* Dark position */
+
+html[data-intranet-theme="dark"]
+.sbsb-theme-slider::before {
+
+    transform: translateX(100%);
+
+}
+
+
+/* Midnight position */
+
+html[data-intranet-theme="midnight"]
+.sbsb-theme-slider::before {
+
+    transform: translateX(200%);
+
+}
+
+
+/* ======================================================
+   INDIVIDUAL SLIDER OPTIONS
+   ====================================================== */
+
+#header .sbsb-slider-option {
+
+    position: relative;
+
+    display: block;
+
+    min-width: 0;
+
+    margin: 0;
+
+    cursor: pointer;
+
+    z-index: 1;
+
+}
+
+
+/* Hide native radio appearance without
+   removing keyboard accessibility */
+
+.sbsb-slider-option input {
+
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: 0;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+    border: 0;
+
+}
+
+
+/* Visible label */
+
+.sbsb-slider-label {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    min-height: 48px;
+
+    padding: 6px 2px;
+
+    border-radius: 7px;
+
+    color: var(--settings-muted);
+
+    font-size: 10px;
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    transition: color 0.2s ease;
+
+}
+
+
+/* Slider icons */
+
+.sbsb-slider-label i {
+
+    font-size: 14px;
+
+}
+
+
+/* Selected appearance */
+
+.sbsb-slider-option input:checked
++ .sbsb-slider-label {
+
+    color: var(--settings-accent);
+
+    font-weight: 600;
+
+}
+
+
+/* Hover */
+
+.sbsb-slider-option:hover .sbsb-slider-label {
+
+    color: var(--settings-accent);
+
+}
+
+
+/* ======================================================
+   KEYBOARD ACCESSIBILITY
+   ====================================================== */
+
+.sbsb-slider-option input:focus-visible
++ .sbsb-slider-label {
+
+    outline: 2px solid var(--settings-accent);
+
+    outline-offset: -2px;
+
+}
+
+
+/* ======================================================
+   DARK MODE SLIDER COLORS
+   ====================================================== */
+
+html[data-intranet-theme="dark"]
+.sbsb-theme-slider {
+
+    --slider-background: #202124;
+    --slider-thumb: #484b52;
+    --slider-shadow: rgba(0, 0, 0, 0.30);
+
+}
+
+
+/* ======================================================
+   MIDNIGHT MODE SLIDER COLORS
+   ====================================================== */
+
+html[data-intranet-theme="midnight"]
+.sbsb-theme-slider {
+
+    --slider-background: #060b16;
+    --slider-thumb: #304a70;
+    --slider-shadow: rgba(0, 0, 0, 0.40);
+
+}
+
+
+/* ======================================================
+   COMPACT SAVE STATUS
+   ====================================================== */
+
+#header .sbsb-settings-footer {
+
+    margin-top: 8px;
+
+    padding: 2px 0;
+
+    font-size: 10px;
+
+}
+
+#header .sbsb-settings-divider {
+
+    margin: 12px 0 8px;
+
+}
+
+
+/* ======================================================
+   LOGOUT BUTTON
+   ====================================================== */
+
+#header .sbsb-logout-button {
+
+    --logout-color: #bd3535;
+    --logout-hover: #fff0f0;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 10px 8px;
+
+    margin: 0;
+
+    background-color: transparent;
+
+    color: var(--logout-color);
+
+    border: 0;
+
+    border-radius: 7px;
+
+    font-family: inherit;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+
+}
+
+
+/* Logout hover */
+
+#header .sbsb-logout-button:not(:disabled):hover {
+
+    background-color: var(--logout-hover);
+
+}
+
+
+/* Logout icon */
+
+.sbsb-logout-button > i:first-child {
+
+    font-size: 15px;
+
+}
+
+
+/* Right arrow */
+
+.sbsb-logout-arrow {
+
+    margin-left: auto;
+
+    font-size: 10px;
+
+}
+
+
+/* Disabled until authentication is connected */
+
+#header .sbsb-logout-button:disabled {
+
+    opacity: 0.65;
+
+    cursor: not-allowed;
+
+}
+
+
+/* Temporary logout message */
+
+.sbsb-logout-note {
+
+    padding: 0 8px 2px;
+
+    color: var(--settings-muted);
+
+    font-size: 10px;
+
+    line-height: 1.5;
+
+}
+
+
+/* ======================================================
+   DARK AND MIDNIGHT LOGOUT COLORS
+   ====================================================== */
+
+html.dark[data-intranet-theme]
+#header .sbsb-logout-button {
+
+    --logout-color: #ffa0a0;
+    --logout-hover: rgba(255, 100, 100, 0.10);
+
+}
+
+
+/* ======================================================
+   MOBILE SETTINGS MENU
+   ====================================================== */
+
+@media (max-width: 991px) {
+
+    #header .sbsb-settings-menu {
+
+        width: 260px;
+
+        max-width: calc(100vw - 24px);
+
+        padding: 12px;
+
+    }
+
+}
+
+
+/* ======================================================
+   REDUCED MOTION ACCESSIBILITY
+   ====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sbsb-theme-slider::before,
+    .sbsb-slider-label,
+    .sbsb-logout-button {
+
+        transition: none !important;
+
+    }
+
+}
+
+
+/* ======================================================
+   END SBSB SETTINGS MENU V3
+   ====================================================== */

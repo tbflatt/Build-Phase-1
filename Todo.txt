@@ -1,0 +1,32 @@
+// 
+Who to call: 
+	This is currently changing. Actively working with the money groups now to update. As of now, there are a few errors:
+•	The email address “AccountsPayable” should not be referred to.
+•	For Emburse: it should go directly to Carnell Nealy to request an account / account troubleshooting. Remove "Accounts Payable" email. Preferred to add a web link to Emburse website here. Remove reference to "bar dues" from the list.
+•	Out of town CLE should not be written or referenced in the list.
+•	Office Services email - 
+o	Please list the breakdown of the Office Services email addresses (HOUofficeservices, NOLAofficeservices, etc) at the end of the "Varies by office" statement.
+•	"CC@sbsblaw" has an auto reply set up indicating that all should submit their receipts directly to Embure. Please remove this reference. After-the-fact documentation of use of Firm Credit card should be performed via an Emburse expense report.
+	New Client Forms required to be sent to Billing.
+	Check Requests email is active, please add.
+	Third Party Invoices
+•	Please make a bulleted list on the lefthand column instead of paragraph format.
+
+//
+•	Directory:
+o	Extension list:
+	Unfortunately, it does not load for me or allow me to log in to Microsoft to view. (Even after clearing cache) and refuses to load.
+•	Developer tools suggest: Some resources are blocked because their origin is not listed in your site's Content Security Policy (CSP). Your site's CSP is allowlist-based, so resources must be listed in the allowlist in order to be accessed.
+A site's Content Security Policy is set either via an HTTP header (recommended), or via a meta HTML tag.
+To fix this issue do one of the following:
+(Recommended) If you're using an allowlist for 'script-src', consider switching from an allowlist CSP to a strict CSP, because strict CSPs are more robust against XSS. See how to set a strict CSP.
+Or carefully check that all of the blocked resources are trustworthy; if they are, include their sources in the CSP of your site. ⚠️Never add a source you don't trust to your site's CSP. If you don't trust the source, consider hosting resources on your own site instead.
+1 directive
+Resource	Status	Directive	Source location
+https://sbsblaw-my.sharepoint.com/
+blocked	frame-ancestors	(unknown
+https://developers.google.com/web/fundamentals/security/csp#source_allowlists
+
+//
+
+•	Can we add a tab/link to SBSBAcademy? (Link here: https://employee-sbsbacademy.talentlms.com/plus/login)

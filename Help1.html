@@ -42,11 +42,8 @@
 	<!-- Theme Custom CSS -->
 	<link rel="stylesheet" href="css/custom.css">
 
-	<link rel="stylesheet" href="css/intranet-search.css">
-
 	<style>
 		.header-logo img {
-			width: 90px;
 			width: 90px;
 			height: auto;
 			transition: width 0.3s, height 0.3s;
@@ -90,12 +87,20 @@
 		/* Make popovers a bit wider for phone/email */
 		.popover { max-width: 340px; }
 	</style>
+
+<!-- SBSB INTRANET APPEARANCE SETTINGS -->
+
+<link rel="stylesheet" href="css/intranet-themes.css?v=3">
+
+<script src="js/intranet-themes.js?v=3"></script>
+
+<!-- END SBSB INTRANET APPEARANCE SETTINGS -->
 </head>
 
 <body data-plugin-page-transition>
 	<div class="body">
 		<header id="header"
-  data-plugin-options="{'stickyEnabled': true, 'stickyEnableOnBoxed': true, 'stickyEnableOnMobile': false, 'stickyChangeLogo': false, 'stickyStartAt': 30, 'stickyHeaderContainerHeight': 70}">
+  data-plugin-options="{'stickyEnabled': true, 'stickyEnableOnBoxed': false, 'stickyEnableOnMobile': false, 'stickyChangeLogo': false, 'stickyStartAt': 30, 'stickyHeaderContainerHeight': 70}">
   <div class="header-body">
     <div class="header-container container">
       <div class="header-row">
@@ -137,7 +142,6 @@
                       <a class="dropdown-item dropdown-toggle" href="#">Directory</a>
                       <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="extension.html">Extension List</a></li>
-                        <li><a class="dropdown-item" href="orgchart.html">Org Chart</a></li>
                         <li><a class="dropdown-item" href="Help.html">Who to Call</a></li>
                       </ul>
                     </li>
@@ -153,57 +157,6 @@
                         <li><a class="dropdown-item" href="Christmas-2025.html">Christmas Party 2025</a></li>
                       </ul>
                     </li>
-
-					 <li class="nav-item d-flex align-items-center ms-3">
-  <form action="search.html" method="get" style="margin: 0;">
-    <div style="
-      display: flex;
-      align-items: center;
-      width: 210px;
-      height: 34px;
-      border: 1px solid #d5d5d5;
-      border-radius: 18px;
-      background: #fff;
-      overflow: hidden;
-    ">
-      
-      <input
-        type="search"
-        name="q"
-        placeholder="Search..."
-        aria-label="Search Intranet"
-        style="
-          border: 0;
-          outline: 0;
-          box-shadow: none;
-          width: 100%;
-          height: 100%;
-          padding: 0 8px 0 14px;
-          font-size: 12px;
-          font-family: Poppins, sans-serif;
-          background: transparent;
-        "
-      >
-
-      <button
-        type="submit"
-        aria-label="Search"
-        style="
-          border: 0;
-          background: transparent;
-          width: 38px;
-          height: 100%;
-          cursor: pointer;
-          color: #174e7c;
-          padding: 0;
-        "
-      >
-        <i class="fas fa-search"></i>
-      </button>
-
-    </div>
-  </form>
-</li>
                   </ul>
                 </nav>
               </div>
@@ -320,7 +273,7 @@
 						</a>
 					</div>
 					<div class="col-lg-7 d-flex align-items-center justify-content-center justify-content-lg-start mb-4 mb-lg-0">
-						<p>SBSB 2026</p>
+						<p>SBSB Law 2026</p>
 					</div>
 					<div class="col-lg-4 d-flex align-items-center justify-content-center justify-content-lg-end">
 					</div>
@@ -329,6 +282,16 @@
 		</div>
 	</div>
 
+
+<!-- SBSB CENTRALIZED HEADER AND FOOTER -->
+
+<script src="js/intranet-layout.js?v=1"></script>
+
+<!-- SBSB INTRANET SEARCH -->
+
+<script src="js/intranet-search.js"></script>
+
+<!-- END SBSB CENTRALIZED LAYOUT -->
 	<!-- Vendor -->
 	<script src="vendor/plugins/js/plugins.min.js"></script>
 	<!-- Theme Base, Components and Settings -->
@@ -388,209 +351,12 @@
 		});
 	</script>
 
-	<!-- ===== Who Does What logic ===== -->
-	<script>
-	/**
-	 * Expects who-does-what.json in this structure:
-	 * {
-	 *   "updated": "YYYY-MM-DD",
-	 *   "people": { "id": { "name": "...", "ext": "...", "phone": "...", "email": "..." }, ... },
-	 *   "items": [ { "topic": "...", "office": "...", "dept": "...", "personRefs": ["id","id"], "notes": "..." }, ... ]
-	 * }
-	 */
 
-	let selectedOffice = "ALL";
-	let WDW_UPDATED = "—";
-	let PEOPLE = {};
-	let ITEMS = [];
+<!-- SBSB REDESIGNED WHO TO CALL DIRECTORY -->
 
-	function normalize(str) {
-		return (str || "").toString().toLowerCase().trim();
-	}
+<script src="js/intranet-directory.js?v=1"></script>
 
-	function escapeHtml(s) {
-		return (s || "").toString()
-			.replaceAll("&", "&amp;")
-			.replaceAll("<", "&lt;")
-			.replaceAll(">", "&gt;")
-			.replaceAll('"', "&quot;")
-			.replaceAll("'", "&#039;");
-	}
-
-	function safe(val) {
-		return (val && val.toString().trim()) ? escapeHtml(val) : "<span class='muted-note'>—</span>";
-	}
-
-	function officeBadge(office) {
-		const o = (office || "").trim().toUpperCase();
-		const isAll = o === "ALL";
-		const cls = isAll ? "bg-success" : "bg-primary";
-		return `<span class="badge ${cls} badge-office">${escapeHtml(o || "-")}</span>`;
-	}
-
-	function buildPopoverContent(person) {
-		const ext = person.ext ? `<div><strong>Ext:</strong> ${escapeHtml(person.ext)}</div>` : "";
-		const phone = person.phone ? `<div><strong>Phone:</strong> ${escapeHtml(person.phone)}</div>` : "";
-		const email = person.email
-			? `<div><strong>Email:</strong> <a href="mailto:${escapeHtml(person.email)}">${escapeHtml(person.email)}</a></div>`
-			: "";
-
-		const body = [ext, phone, email].filter(Boolean).join("");
-		return body || `<div class="muted-note">No extension/phone on file.</div>`;
-	}
-
-	function renderContacts(personRefs) {
-		if (!Array.isArray(personRefs) || personRefs.length === 0) {
-			return "<span class='muted-note'>—</span>";
-		}
-
-		return personRefs.map((id, idx) => {
-			const p = PEOPLE[id];
-			if (!p) {
-				const unknown = escapeHtml(id);
-				return `<span class="muted-note">${unknown}</span>${idx < personRefs.length - 1 ? "<span>, </span>" : ""}`;
-			}
-
-			const name = escapeHtml(p.name || "Contact");
-			const content = escapeHtml(buildPopoverContent(p)); // escape to safely store in attribute
-
-			return `
-				<a href="javascript:void(0)"
-				   class="wdw-contact"
-				   data-bs-toggle="popover"
-				   data-bs-trigger="hover focus"
-				   data-bs-placement="auto"
-				   data-bs-html="true"
-				   data-bs-title="${name}"
-				   data-bs-content="${content}">
-					${name}
-				</a>${idx < personRefs.length - 1 ? "<span>, </span>" : ""}`;
-		}).join("");
-	}
-
-	function initPopovers() {
-		// Requires bootstrap Popover available (Bootstrap 5)
-		if (typeof bootstrap === "undefined" || !bootstrap.Popover) return;
-
-		// Dispose old popovers to prevent duplicates after re-render
-		document.querySelectorAll(".wdw-contact").forEach(el => {
-			const existing = bootstrap.Popover.getInstance(el);
-			if (existing) existing.dispose();
-		});
-
-		document.querySelectorAll(".wdw-contact").forEach(el => {
-			new bootstrap.Popover(el, {
-				container: "body",
-				trigger: "hover focus",
-				placement: "auto",
-				html: true
-			});
-		});
-	}
-
-	function renderRows() {
-		const q = normalize(document.getElementById("wdwSearch").value);
-		const tbody = document.getElementById("wdwTbody");
-		const empty = document.getElementById("wdwEmpty");
-
-		let rows = ITEMS.slice();
-
-		// Office filter (ALL entries always eligible)
-		if (selectedOffice !== "ALL") {
-			rows = rows.filter(r => {
-				const ro = (r.office || "").toUpperCase().trim();
-				return ro === "ALL" || ro === selectedOffice;
-			});
-		}
-
-		// Search filter across topic/office/dept/notes + resolved people fields
-		if (q) {
-			rows = rows.filter(r => {
-				const peopleText = (Array.isArray(r.personRefs) ? r.personRefs : [])
-					.map(id => {
-						const p = PEOPLE[id] || {};
-						return [p.name, p.email, p.ext, p.phone].filter(Boolean).join(" ");
-					})
-					.join(" | ");
-
-				const hay = [r.topic, r.office, r.dept, r.notes, peopleText]
-					.map(normalize)
-					.join(" | ");
-
-				return hay.includes(q);
-			});
-		}
-
-		tbody.innerHTML = rows.map(r => `
-			<tr>
-				<td><strong>${safe(r.topic)}</strong></td>
-				<td>${officeBadge(r.office)}</td>
-				<td>${safe(r.dept)}</td>
-				<td>${renderContacts(r.personRefs)}</td>
-				<td>${safe(r.notes)}</td>
-			</tr>
-		`).join("");
-
-		document.getElementById("wdwCount").textContent = rows.length.toString();
-		document.getElementById("wdwUpdated").textContent = WDW_UPDATED;
-
-		empty.classList.toggle("d-none", rows.length !== 0);
-
-		initPopovers();
-	}
-
-	async function loadData() {
-		const errBox = document.getElementById("wdwError");
-		errBox.classList.add("d-none");
-		errBox.textContent = "";
-
-		const url = "who-does-what.json?v=" + Date.now(); // cache-bust for fast edits
-		const res = await fetch(url, { cache: "no-store" });
-		if (!res.ok) throw new Error("Failed to load who-does-what.json (" + res.status + ")");
-
-		const json = await res.json();
-		if (!json || typeof json !== "object") throw new Error("Invalid JSON (not an object)");
-		if (!json.people || typeof json.people !== "object") throw new Error("Invalid JSON: missing 'people' object");
-		if (!Array.isArray(json.items)) throw new Error("Invalid JSON: missing 'items' array");
-
-		PEOPLE = json.people;
-		ITEMS = json.items;
-		WDW_UPDATED = json.updated || "—";
-
-		renderRows();
-	}
-
-	document.addEventListener("DOMContentLoaded", async () => {
-		document.getElementById("wdwSearch").addEventListener("input", renderRows);
-
-		const officeSelect = document.getElementById("officeSelect");
-		officeSelect.addEventListener("change", () => {
-			selectedOffice = officeSelect.value.toUpperCase().trim();
-			renderRows();
-		});
-
-		// default selection
-		officeSelect.value = "ALL";
-
-		document.getElementById("wdwReload").addEventListener("click", loadData);
-
-		try {
-			await loadData();
-		} catch (e) {
-			console.error(e);
-			const errBox = document.getElementById("wdwError");
-			errBox.classList.remove("d-none");
-			errBox.innerHTML =
-				"<strong>Could not load who-does-what.json</strong><br>" +
-				"<span class='small'>" + escapeHtml(e.message || "Unknown error") + "</span>";
-		}
-
-		// Optional: auto refresh every 2 minutes
-		// setInterval(loadData, 120000);
-	});
-	</script>
-
-	<script src="js/intranet-search.js"></script>
+<!-- END SBSB REDESIGNED DIRECTORY -->
 
 </body>
 </html>
